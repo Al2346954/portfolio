@@ -113,4 +113,34 @@ export const studies: Study[] = [
       { label: "CNMC, press note on the household panel, second quarter of 2017", href: "https://www.cnmc.es/node/365511" },
     ],
   },
+  {
+    slug: "digital-certificate",
+    title: "Can people get Spain's digital certificate at the first try?",
+    gist: "Spain's digital certificate is free and lets a person do public paperwork online. Getting it takes four steps in a fixed order, on the same computer and the same browser from start to finish.",
+    gistMarks: ["four steps", "the same computer and the same browser"],
+    problem:
+      "Spain's digital certificate lets a person do public paperwork online, from taxes to the town register. Getting it takes four steps in a fixed order: install software, request it online, prove who you are at an office, then download it. The request and the download must happen on the same computer, with the same user and the same browser. The mint that issues it says that if a step is more complex than you might expect, it is for your security.",
+    problemMarks: ["four steps", "the same computer, with the same user and the same browser"],
+    problemFindings: ["more complex than you might expect"],
+    figure: {
+      src: "assets/fnmt-four-steps.jpg",
+      width: 500,
+      height: 900,
+      alt: "The issuer's page on a phone-size screen: four numbered steps written as long sentences, with a cookie notice covering the lower part of the screen.",
+      caption: "The official instructions on a phone-size screen. The four steps are long sentences, and a cookie notice covers the last ones. Seen 24 Dec 2026.",
+    },
+    stats: [
+      { value: "4 steps", caption: "that must be done in the order given, by the issuer's own page" },
+      { value: "1 hour", caption: "about how long after the identity check the download opens, by the issuer's page" },
+      { value: "€2.99", caption: "plus taxes to prove identity by video instead of at an office, by the government's portal" },
+    ],
+    why: "The government's own portal calls it the most used electronic certificate. Some offices, the tax agency and Social Security among them, ask for an appointment for the identity check.",
+    test: "Five people who have never had the certificate read the official page and say, before starting, what they need, in what order, and what would force them to start again.",
+    result: "Not run yet.",
+    sources: [
+      { label: "FNMT, getting the certificate with an in-person identity check", href: "https://www.sede.fnmt.gob.es/certificados/persona-fisica/obtener-certificado-software" },
+      { label: "FNMT, frequent question 1133 on the steps", href: "https://www.sede.fnmt.gob.es/ca-ES-VALENCIA/preguntas-frecuentes/-/asset_publisher/5a9kmeLaGgXw/content/1133-que-pasos-he-de-seguir-para-obtener-un-certificado-fnmt-de-persona-fisica-" },
+      { label: "Spanish government portal, getting the FNMT electronic certificate", href: "https://administracion.gob.es/pag_Home/Tramites/ServiciosElectronicosFrecuentes/Obtencion-Certificado-Electronico-FNMT.html" },
+    ],
+  },
 ];
