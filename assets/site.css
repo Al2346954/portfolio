@@ -202,7 +202,14 @@
 }
 
 .ds-project-entry {
+  position: relative;
   padding: var(--space-m) 0 var(--space-xs);
+}
+/* The entry's one link covers the whole entry, so a tap anywhere on it opens the page. */
+.ds-project-entry > .ds-text-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 .ds-project-entry + .ds-project-entry {
   border-top: 1px solid var(--project-entry-rule);
@@ -216,10 +223,6 @@
   letter-spacing: var(--type-title-tracking);
   color: var(--project-entry-title);
   text-wrap: balance;
-}
-.ds-project-entry__title a {
-  color: inherit;
-  text-decoration: none;
 }
 .ds-project-entry__story,
 .ds-project-entry__result {
