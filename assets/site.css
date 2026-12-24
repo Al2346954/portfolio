@@ -7,7 +7,8 @@
   --color-text-muted: #555555;
   --color-rule: #111111;
   --color-rule-soft: #cfcfcf;
-  --color-mark: #ffe84d;
+  --color-mark: #e9e2fa;
+  --color-mark-result: #ffe84d;
   --font-text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Variable", Verdana, Arial, sans-serif;
   --font-mono: "Atkinson Hyperlegible Mono", "Atkinson Hyperlegible Mono Variable", ui-monospace, Menlo, monospace;
   --type-display-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Variable", Verdana, Arial, sans-serif;
@@ -53,6 +54,16 @@
   --type-figure-size: 18px;
   --type-figure-weight: 700;
   --type-figure-line: 1.2;
+  --type-figure-large-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Variable", Verdana, Arial, sans-serif;
+  --type-figure-large-size: 56px;
+  --type-figure-large-weight: 800;
+  --type-figure-large-line: 1;
+  --type-figure-large-tracking: -2.52px;
+  --type-figure-medium-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Variable", Verdana, Arial, sans-serif;
+  --type-figure-medium-size: 34px;
+  --type-figure-medium-weight: 800;
+  --type-figure-medium-line: 1;
+  --type-figure-medium-tracking: -1.02px;
   --print-display-size: 25.5pt;
   --print-title-size: 11.25pt;
   --print-heading-size: 11pt;
@@ -63,6 +74,8 @@
   --print-meta-size: 8pt;
   --print-link-size: 8pt;
   --print-figure-size: 16.5pt;
+  --print-figure-large-size: 72pt;
+  --print-figure-medium-size: 30pt;
   --space-xs: 4px;
   --space-s: 8px;
   --space-m: 16px;
@@ -79,10 +92,10 @@
   --section-label-text: var(--color-ink);
   --section-label-rule: var(--color-rule);
   --mark-background: var(--color-mark);
+  --mark-result-background: var(--color-mark-result);
   --mark-text: var(--color-ink);
   --text-link-text: var(--color-ink);
   --text-link-underline: var(--color-ink);
-  --text-link-hover-background: var(--color-mark);
   --project-entry-title: var(--color-ink);
   --project-entry-rule: var(--color-rule);
   --stat-strip-rule-top: var(--color-rule);
@@ -91,6 +104,7 @@
   --stat-strip-caption: var(--color-ink);
   --rail-section-rule: var(--color-rule);
   --row-rule: var(--color-rule-soft);
+  --big-figure-value: var(--color-ink);
 }
 
 /* Component styles. Every value comes from tokens/tokens.css. */
@@ -123,6 +137,41 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+.ds-mark--result {
+  background: var(--mark-result-background);
+}
+
+.ds-big-figure {
+  margin: 0;
+}
+.ds-big-figure__value {
+  display: block;
+  font-family: var(--type-figure-large-family);
+  font-size: var(--type-figure-large-size);
+  font-weight: var(--type-figure-large-weight);
+  line-height: var(--type-figure-large-line);
+  letter-spacing: var(--type-figure-large-tracking);
+  color: var(--big-figure-value);
+  white-space: nowrap;
+}
+.ds-big-figure__caption {
+  display: block;
+  max-width: var(--size-measure);
+  margin-top: var(--space-s);
+}
+.ds-big-figure--medium {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+.ds-big-figure--medium .ds-big-figure__value {
+  flex: none;
+  font-size: var(--type-figure-medium-size);
+  letter-spacing: var(--type-figure-medium-tracking);
+}
+.ds-big-figure--medium .ds-big-figure__caption {
+  margin-top: 0;
+}
 
 .ds-text-link {
   display: inline-flex;
@@ -141,7 +190,7 @@
 }
 .ds-text-link:hover,
 .ds-text-link:focus-visible {
-  background: var(--text-link-hover-background);
+  text-decoration-thickness: 3px;
 }
 .ds-text-link--inline {
   display: inline;
