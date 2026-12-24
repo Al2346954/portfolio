@@ -91,4 +91,26 @@ export const studies: Study[] = [
       { label: "renfe.com ticket search, seen 24 Dec 2026", href: "https://www.renfe.com/es/es" },
     ],
   },
+  {
+    slug: "electricity-contract",
+    title: "Can people tell what electricity contract they have?",
+    gist: "In Spain a household's electricity is either on a regulated price or on a free-market offer. In the energy regulator's 2019 survey, 64% of households could not say which one they had.",
+    gistMarks: ["64% of households"],
+    problem:
+      "In Spain a household's electricity is either on a price the government regulates or on an offer from a company in the free market. In the energy regulator CNMC's household survey for the first half of 2019, 77% of households did not know that difference existed, and 64% could not say which of the two they had. 22% did not know how much power they had contracted.",
+    problemMarks: ["77% of households", "22%"],
+    problemFindings: ["64% could not say which of the two they had"],
+    stats: [
+      { value: "77%", caption: "of households did not know a regulated and a free-market price both exist, CNMC survey, first half of 2019" },
+      { value: "64%", caption: "could not say which market their electricity was in, same survey" },
+      { value: "22%", caption: "did not know their contracted power, same survey" },
+    ],
+    why: "The same gap showed in the regulator's 2017 survey, where more than 70% of households did not know which market they were in. Contracted power is one of the fixed costs on the bill: the higher it is, the higher that cost.",
+    test: "Five people each look at their own latest electricity bill and try to say which market they are in, how much power they have contracted and what that power cost them.",
+    result: "Not run yet.",
+    sources: [
+      { label: "CNMC, press note on the household panel for electricity and gas, first half of 2019", href: "https://www.cnmc.es/prensa/electricidad-gas-panel-hogares-CNMC-20191115" },
+      { label: "CNMC, press note on the household panel, second quarter of 2017", href: "https://www.cnmc.es/node/365511" },
+    ],
+  },
 ];
