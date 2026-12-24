@@ -1,0 +1,45 @@
+// The portfolio home page: a plain list to browse. Built only from the design system and Albert's own words.
+import { ProjectEntry, SectionLabel } from "@ds";
+import { withMarks } from "./marks";
+import { studies } from "./studies";
+
+export function Home() {
+  return (
+    <div className="site">
+      <header className="site-header">
+        <h1 className="t-name">Albert Nambiaparambil Grashious</h1>
+        <p className="t-small site-muted">
+          Product designer · Discovery and prototyping
+          <br />
+          Madrid, Spain
+        </p>
+      </header>
+
+      <main>
+        <p className="t-body">
+          I start from evidence, prototype early at the fidelity each question needs, and let teams experience an idea
+          before investing in it.
+        </p>
+
+        <section id="problems" className="site-section">
+          <SectionLabel count={studies.length}>Problems</SectionLabel>
+          {studies.map((study) => (
+            <ProjectEntry
+              key={study.slug}
+              title={study.title}
+              story={withMarks(study.gist, study.gistMarks)}
+              href={`${study.slug}/`}
+              linkLabel="Read the problem"
+            />
+          ))}
+        </section>
+
+        <section id="speaking" className="site-section">
+          <SectionLabel>Speaking</SectionLabel>
+          <p className="t-heading site-gap-s">Design thinking in day-to-day life</p>
+          <p className="t-meta site-muted">Live talk · 17 Nov 2026</p>
+        </section>
+      </main>
+    </div>
+  );
+}

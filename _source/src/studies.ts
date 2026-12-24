@@ -1,0 +1,94 @@
+// The studies shown on the site. Each one gets a line on the home page and a page of its own.
+// Wording is a draft for Albert to rewrite. Every fact has its source in `sources`.
+export type Study = {
+  slug: string;
+  title: string;
+  /** Two sentences for the home page list. */
+  gist: string;
+  /** Supporting facts in the gist (lilac): figures, dates, names. */
+  gistMarks: string[];
+  /** What goes wrong for people. */
+  problem: string;
+  /** Supporting facts in the problem (lilac): figures, dates, names. */
+  problemMarks: string[];
+  /** Findings in the problem (bright yellow): the words that say what was found. Empty when there is none yet. */
+  problemFindings: string[];
+  /** One picture that is evidence for the problem. */
+  figure?: { src: string; width: number; height: number; alt: string; caption: string };
+  /** One short line someone affected actually wrote, with where it comes from. */
+  quote?: { text: string; from: string };
+  stats?: { value: string; caption: string }[];
+  /** Why it matters, in one or two sentences. */
+  why?: string;
+  /** What will be tested. */
+  test: string;
+  /** The result. Stays "Not run yet." until there is one. */
+  result: string;
+  sources: { label: string; href: string }[];
+};
+
+export const studies: Study[] = [
+  {
+    slug: "sepe-menu",
+    title: "Can people find the form that protects their benefit?",
+    gist: "Lose your job in Spain and you have 15 working days to claim your benefit. Some pay 30 to 99 euros for an appointment that is free.",
+    gistMarks: ["15 working days", "30 to 99 euros"],
+    problemMarks: ["15 working days", "30 to 99 euros"],
+    problemFindings: ["much of the public does not know it exists"],
+    problem:
+      "Lose your job in Spain and you have 15 working days to claim your benefit from SEPE, the public employment service. Claiming in person needs an appointment, and often none is free. An online form protects your claim date without one, but much of the public does not know it exists, and some pay 30 to 99 euros for an appointment that is free.",
+    figure: {
+      src: "assets/sepe-first-notice.jpg",
+      width: 464,
+      height: 740,
+      alt: "A pop-up on sepe.es titled Aviso importante, filled with long paragraphs of administrative text.",
+      caption:
+        "What a visitor meets first on sepe.es, after the cookie box: a notice written in the organisation's own language. I found no mention of the form on the front page. Seen 24 Dec 2026.",
+    },
+    stats: [
+      { value: "15 days", caption: "working days to claim before benefit days are lost" },
+      { value: "€30–99", caption: "paid by some for an appointment that is free" },
+      { value: "1.2 million", caption: "people use the site each month, by SEPE's own count" },
+    ],
+    why: "In 2020 Spain's ombudsman asked SEPE to make the information on its website simple, clear and accessible. SEPE accepted.",
+    test: "I will ask 8 to 10 people to find five things in the site's menu, starting with the form that protects a claim when no appointment is free. Then I will rename and regroup what they could not find, and ask new people to try again.",
+    result: "Not run yet.",
+    sources: [
+      { label: "Genbeta: the market in SEPE appointments, 3 Dec 2025", href: "https://www.genbeta.com/laboral/para-no-perder-su-prestacion-cada-vez-desempleados-recurren-a-venta-ilegal-citas-sepe-les-sale-99-euros" },
+      { label: "Qué!: getting a SEPE appointment, 16 Jul 2026", href: "https://www.que.es/2026/07/16/problemas-cita-sepe-saturacion/" },
+      { label: "Defensor del Pueblo: recommendation on SEPE's website, 2020", href: "https://www.defensordelpueblo.es/resoluciones/informacion-publicada-en-la-pagina-web-del-sepe" },
+      { label: "sepe.es front page, seen 24 Dec 2026", href: "https://www.sepe.es/HomeSepe/" },
+    ],
+  },
+  {
+    slug: "renfe-ticket",
+    title: "Can people choose the right Renfe ticket?",
+    gist: "Type Madrid and you choose among 11 stations. Then come four kinds of ticket and four named extras for changes and refunds.",
+    gistMarks: ["11 stations", "four kinds of ticket", "four named extras"],
+    problemMarks: ["11 stations", "four kinds of ticket", "four named extras"],
+    problemFindings: [],
+    problem:
+      "Buying a Renfe train ticket is a string of choices in Renfe's own vocabulary. Type Madrid and you choose among 11 stations. Then come four kinds of ticket and four named extras for changes and refunds, which can only be added at the moment you buy.",
+    figure: {
+      src: "assets/renfe-first-step.jpg",
+      width: 486,
+      height: 838,
+      alt: "Renfe's ticket search on a phone-size screen: a list of Madrid stations with long official names, and a cookie message covering the lower half.",
+      caption:
+        "Step one on a phone-size screen. Typing Madrid gives 11 stations to choose from, under their full official names, while a cookie message covers the lower half of the screen. Seen 24 Dec 2026.",
+    },
+    stats: [
+      { value: "11", caption: "stations offered when you type Madrid" },
+      { value: "4", caption: "kinds of ticket: Básico, Elige Estándar, Elige Confort, Prémium" },
+      { value: "4", caption: "named extras for changes and refunds, sold only at the moment of buying" },
+    ],
+    why: "One report scored Renfe's online ticket sales 4.8 out of 10.",
+    test: "I will give five people one task: buy the right ticket for a trip they might have to move, stopping before any personal details. I will note which choices stop them and why, build a clickable version with fewer and plainer choices, and give the same task to five new people.",
+    result: "Not run yet.",
+    sources: [
+      { label: "Renfe: what each ticket includes, and the extras", href: "https://www.renfe.com/es/es/viajar/prepara-tu-viaje/billetes-ave-y-largadistancia/todos-los-billetes.html" },
+      { label: "Vozpopuli: the report on Renfe's online sales", href: "https://www.vozpopuli.com/economia/transporte/renfe-gasta-164-millones-en-mejorar-su-web-pero-las-redes-senalan-a-puente-la-venta-es-terrible.html" },
+      { label: "renfe.com ticket search, seen 24 Dec 2026", href: "https://www.renfe.com/es/es" },
+    ],
+  },
+];

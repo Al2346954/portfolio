@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-source",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "deploy": "node build.mjs && cp -r dist/live/. .."
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.0.0",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.0.0",
+    "esbuild": "^0.25.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

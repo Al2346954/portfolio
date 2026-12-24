@@ -1,0 +1,16 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { Home } from "./Home";
+import { StudyPage } from "./StudyPage";
+import { studies } from "./studies";
+
+// Prints every page as JSON: where it goes, its title and description, and its HTML.
+const pages = [
+  { path: "", title: "", description: "", html: renderToStaticMarkup(<Home />) },
+  ...studies.map((study, i) => ({
+    path: `${study.slug}/`,
+    title: study.title,
+    description: study.problem,
+    html: renderToStaticMarkup(<StudyPage study={study} position={i + 1} total={studies.length} />),
+  })),
+];
+process.stdout.write(JSON.stringify(pages));
