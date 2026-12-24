@@ -33,7 +33,7 @@ mkdirSync("dist/live/assets", { recursive: true });
 writeFileSync("dist/live/assets/site.css", css);
 for (const f of readdirSync("assets")) copyFileSync(`assets/${f}`, `dist/live/assets/${f}`);
 writeFileSync("dist/live/favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#111111"/><text x="16" y="23" text-anchor="middle" font-family="Verdana, Arial, sans-serif" font-weight="700" font-size="20" fill="#ffffff">A</text></svg>\n`);
-const person = { "@context": "https://schema.org", "@type": "Person", name: NAME, jobTitle: "Product designer", url: URL_LIVE, address: { "@type": "PostalAddress", addressLocality: "Madrid", addressCountry: "ES" } };
+const person = { "@context": "https://schema.org", "@type": "Person", name: NAME, jobTitle: "Product designer", email: "albert.gracious@gmail.com", url: URL_LIVE, address: { "@type": "PostalAddress", addressLocality: "Madrid", addressCountry: "ES" } };
 for (const page of pages) {
   const isHome = page.path === "";
   const up = isHome ? "" : "../";

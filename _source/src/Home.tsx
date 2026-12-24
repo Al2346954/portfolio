@@ -1,5 +1,5 @@
 // The portfolio home page: a plain list to browse. Built only from the design system and Albert's own words.
-import { ProjectEntry, SectionLabel } from "@ds";
+import { ProjectEntry, SectionLabel, TextLink } from "@ds";
 import { withMarks } from "./marks";
 import { studies } from "./studies";
 
@@ -38,6 +38,13 @@ export function Home() {
           <SectionLabel>Speaking</SectionLabel>
           <p className="t-heading site-gap-s">Design thinking in day-to-day life</p>
           <p className="t-meta site-muted">Live talk · 17 Nov 2026</p>
+        </section>
+
+        <section id="contact" className="site-section">
+          <SectionLabel>Contact</SectionLabel>
+          <p>
+            <TextLink href="mailto:albert.gracious@gmail.com">albert.gracious@gmail.com</TextLink>
+          </p>
         </section>
       </main>
     </div>
