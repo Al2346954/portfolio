@@ -17,12 +17,16 @@ type Side = { title: string; shot: Shot; text: string; status?: "Fixed" | "Partl
 type Entry = { before: Side; after: Side };
 
 const pct = (n: number) => `${n}%`;
-const Box = ({ l, t, w, h }: { l: number; t: number; w: number; h: number }) => (
-  <span aria-hidden="true" className="case-box" style={{ left: pct(l), top: pct(t), width: pct(w), height: pct(h) }} />
+const Bracket = ({ l, t, h, caps }: { l: number; t: number; h: number; caps?: boolean }) => (
+  <span aria-hidden="true" className={caps ? "case-bracket case-bracket--caps" : "case-bracket"} style={{ left: pct(l), top: pct(t), height: pct(h) }} />
 );
-const Line = ({ t }: { t: number }) => <span aria-hidden="true" className="case-line" style={{ top: pct(t) }} />;
-const Bracket = ({ l, t, h }: { l: number; t: number; h: number }) => (
-  <span aria-hidden="true" className="case-bracket" style={{ left: pct(l), top: pct(t), height: pct(h) }} />
+// An arrow whose tip sits at (l, t) and points in the direction given.
+const turns = { left: 0, up: 90, right: 180, down: 270 };
+const Arrow = ({ l, t, to = "left" }: { l: number; t: number; to?: keyof typeof turns }) => (
+  <svg aria-hidden="true" className="case-arrow" style={{ left: pct(l), top: pct(t), transform: `translateY(-50%) rotate(${turns[to]}deg)` }} viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M16 6 H2" />
+    <path d="M7 1 L2 6 L7 11" />
+  </svg>
 );
 const Tag = ({ l, t, up, children }: { l: number; t: number; up?: boolean; children: ReactNode }) => (
   <span aria-hidden="true" className={up ? "case-tag case-tag--up" : "case-tag"} style={{ left: pct(l), top: pct(t) }}>
@@ -33,16 +37,16 @@ const Tag = ({ l, t, up, children }: { l: number; t: number; up?: boolean; child
 const b = (n: number, width: number, height: number, alt: string, marks?: ReactNode): Shot => ({ src: `decidim-b${n}.jpg`, width, height, alt, marks });
 const a = (n: number, height: number, alt: string, marks?: ReactNode): Shot => ({ src: `decidim-a${n}.png`, width: 780, height, alt, marks });
 
-const termsShot = b(7, 800, 264, "A tick box to accept the Terms of Service, under the last question.", <Box l={5} t={8} w={90} h={21} />);
+const termsShot = b(7, 800, 264, "A tick box to accept the Terms of Service, under the last question.", <Arrow l={6.5} t={19} to="right" />);
 const bothTicked = b(
   5,
   800,
   294,
   "The same four answers with both Very satisfied and Dissatisfie ticked.",
   <>
-    <Box l={6.5} t={3.4} w={31} h={17} />
-    <Box l={6.5} t={77} w={27} h={17} />
-    <Tag l={40} t={4}>Both ticked</Tag>
+    <Arrow l={37} t={13} />
+    <Arrow l={32} t={86} />
+    <Tag l={45} t={7.5}>Both ticked</Tag>
   </>,
 );
 
@@ -52,18 +56,18 @@ const beats: { name: string; entries: Entry[] }[] = [
     entries: [
       {
         before: {
-          title: "You can't tell if it is 2 questions or 20",
+          title: "Nothing says how long the survey is",
           shot: b(
             1,
             800,
             336,
-            "The survey title with an empty band under it.",
+            "The survey title. Nothing under it says how many questions there are.",
             <>
-              <Box l={7.75} t={43.5} w={85.75} h={42} />
-              <Tag l={9.5} t={49}>Nothing here</Tag>
+              <Arrow l={18} t={57} />
+              <Tag l={26} t={52}>No question count</Tag>
             </>,
           ),
-          text: "Under the title there is an empty band. Nothing says how long this will take, so you can't judge whether to start now.",
+          text: "The survey has 2 questions. The screen doesn't say so, so you can't tell if you have time to start.",
         },
         after: {
           status: "Fixed",
@@ -79,21 +83,23 @@ const beats: { name: string; entries: Entry[] }[] = [
             2,
             972,
             940,
-            "The top of the survey on a phone: a logo bar, a pink bar, the title, an empty band, and only then the first question.",
+            "The top of the survey on a phone: a logo bar, a pink bar, the title, a band of empty space, and only then the first question.",
             <>
-              <Line t={72.6} />
-              <Tag l={3} t={72.6} up>
-                The questions start here
+              <Bracket l={9} t={48.5} h={15.5} caps />
+              <Tag l={13} t={54}>Empty space</Tag>
+              <Arrow l={18} t={72.5} to="down" />
+              <Tag l={23} t={71.5} up>
+                First question
               </Tag>
             </>,
           ),
-          text: "Two bars, the title and the empty band come first. On this phone the question begins more than 40% of the way down the screen.",
+          text: "Two bars, the title and a band of empty space come first. On this phone the question begins more than 40% of the way down the screen.",
         },
         after: {
           status: "Partly",
           title: "The gap is gone, the bars stay",
           shot: a(2, 840, "The top of the proposed screen: the same two bars, then the title, the count and the first question straight after."),
-          text: "The empty band under the title is removed. The two bars belong to the whole site, so they are not this proposal's to change.",
+          text: "The empty space under the title is removed. The two bars belong to the whole site, so they are not this proposal's to change.",
         },
       },
     ],
@@ -110,8 +116,8 @@ const beats: { name: string; entries: Entry[] }[] = [
             214,
             "A small grey line about required fields, then a question that ends in a star.",
             <>
-              <Box l={6} t={5} w={68} h={22} />
-              <Box l={80} t={68} w={8} h={26} />
+              <Arrow l={74} t={17} />
+              <Arrow l={88} t={83} />
             </>,
           ),
           text: "It sits after the question mark. The line that explains it is the smallest text on the screen.",
@@ -181,8 +187,8 @@ const beats: { name: string; entries: Entry[] }[] = [
             420,
             "A purple Submit button lying over the answers to the second question.",
             <>
-              <Box l={13.5} t={54.5} w={31} h={11} />
-              <Tag l={46.5} t={54.5}>An answer, cut off</Tag>
+              <Arrow l={43} t={60} />
+              <Tag l={51} t={55}>An answer, cut off</Tag>
             </>,
           ),
           text: "The button is stuck to the bottom from the first second. It hides the answers under it, and you can send before you have seen them.",
@@ -290,7 +296,7 @@ export function CasePage() {
     <>
       <p className="t-body">Not all seven are for this screen to fix.</p>
       <div className="t-small case-rows">
-        <Row name="This screen">No sign of length (1), the empty band (2), the star (3), the tight answers (4), Submit over the next question (6).</Row>
+        <Row name="This screen">No sign of length (1), the empty space (2), the star (3), the tight answers (4), Submit over the next question (6).</Row>
         <Row name="The whole site">The two bars above every page (2).</Row>
         <Row name="The survey builder">A pick-one question set up to take several answers (5).</Row>
         <Row name="Decidim's call">Where the terms box goes (7).</Row>

@@ -26,9 +26,9 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink); -webk
 /* The case page. A picture of a phone screen stays near phone size; marks on it are placed in percentages. */
 .case-shot { position: relative; max-width: calc(var(--size-measure) * 0.625); border: 1px solid var(--color-rule); }
 .case-shot img { display: block; width: 100%; height: auto; }
-.case-box { position: absolute; box-sizing: border-box; border: 2px solid var(--color-ink); }
-.case-line { position: absolute; left: 0; width: 100%; border-top: 2px solid var(--color-ink); }
 .case-bracket { position: absolute; border-left: 2px solid var(--color-ink); }
+.case-bracket--caps { box-sizing: border-box; width: var(--space-s); border-top: 2px solid var(--color-ink); border-bottom: 2px solid var(--color-ink); }
+.case-arrow { position: absolute; width: var(--space-l); color: var(--color-ink); transform-origin: 0 50%; }
 .case-tag { position: absolute; font-family: var(--type-label-family); font-size: var(--type-label-size); font-weight: var(--type-label-weight); line-height: var(--type-meta-line); white-space: nowrap; }
 .case-tag--up { transform: translateY(-100%); }
 .case-steps { margin-top: var(--space-l); }
