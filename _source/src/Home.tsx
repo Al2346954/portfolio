@@ -11,11 +11,6 @@ export function Home() {
       <header className="site-header">
         <h1 className="t-name">Albert Nambiaparambil Grashious</h1>
         <SiteMenu home="" />
-        <p className="t-small site-muted site-role">
-          Product designer · Discovery and prototyping
-          <br />
-          Madrid, Spain
-        </p>
       </header>
 
       <main>
@@ -23,6 +18,7 @@ export function Home() {
           I start from evidence, prototype early at the fidelity each question needs, and let teams experience an idea
           before investing in it.
         </p>
+        <p className="t-small site-muted site-gap-s">Product designer · Madrid, Spain</p>
 
         <section id="work" className="site-section">
           <SectionLabel>Work</SectionLabel>

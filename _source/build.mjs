@@ -11,7 +11,7 @@ const URL_LIVE = "https://al2346954.github.io/portfolio/";
 const NAME = "Albert Nambiaparambil Grashious";
 const HOME_TITLE = `${NAME}, product designer`;
 // The home description is made of lines already on the page, in Albert's own words.
-const HOME_DESCRIPTION = "Product designer · Discovery and prototyping. Madrid, Spain. I start from evidence, prototype early at the fidelity each question needs, and let teams experience an idea before investing in it.";
+const HOME_DESCRIPTION = "Product designer, Madrid, Spain. I start from evidence, prototype early at the fidelity each question needs, and let teams experience an idea before investing in it.";
 
 execFileSync("node_modules/.bin/esbuild", ["src/render.tsx", "--bundle", "--platform=node", "--jsx=automatic", `--alias:@ds=${DS}/components`, "--alias:react=./node_modules/react", "--alias:react-dom=./node_modules/react-dom", "--outfile=dist/render.cjs", "--log-level=warning"], { stdio: "inherit" });
 const pages = JSON.parse(execFileSync("node", ["dist/render.cjs"], { encoding: "utf8", maxBuffer: 1 << 26 }));

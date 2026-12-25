@@ -1,6 +1,6 @@
 /* Page layout for the site. Every value is a token; components bring their own styles. */
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
-.site { box-sizing: border-box; max-width: calc(var(--size-measure) + 2 * var(--space-l)); margin: 0 auto; padding: var(--space-l) var(--space-l) var(--space-2xl); }
+.site { box-sizing: border-box; max-width: calc(var(--size-measure) + 2 * var(--space-l)); margin: 0 auto; padding: 0 var(--space-l) var(--space-2xl); }
 .site h1, .site h2, .site p, .site figure, .site blockquote { margin: 0; }
 .t-name { font-family: var(--type-name-family); font-size: var(--type-name-size); font-weight: var(--type-name-weight); line-height: var(--type-name-line); }
 .t-display { font-family: var(--type-display-family); font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: var(--type-display-line); letter-spacing: var(--type-display-tracking); text-wrap: balance; }
@@ -9,7 +9,7 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink); -webk
 .t-small { font-family: var(--type-small-family); font-size: var(--type-small-size); font-weight: var(--type-small-weight); line-height: var(--type-small-line); }
 .t-meta { font-family: var(--type-meta-family); font-size: var(--type-meta-size); font-weight: var(--type-meta-weight); line-height: var(--type-meta-line); }
 .site-muted { color: var(--color-text-muted); }
-.site-header { margin-bottom: var(--space-l); }
+.site-header { margin-bottom: var(--space-l); border-bottom: 1px solid var(--color-rule); padding: var(--space-xs) 0; }
 .site-section { margin-top: var(--space-l); }
 .site-gap-s { margin-top: var(--space-s) !important; }
 .site-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-m); }
@@ -41,7 +41,7 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink); -webk
 .case-rows { margin-top: var(--space-m); }
 /* The top bar: the name at the left, the Menu button at the right. The open menu and everything after it start below both. */
 .site-header > .t-name { float: left; display: flex; align-items: center; min-height: var(--size-tap); margin-right: var(--space-m); }
-.site-header .ds-menu__list, .site-role { clear: both; }
+.site-header .ds-menu__list { clear: both; border-bottom: 0; padding-bottom: 0; }
 .case-entry { padding: var(--space-m) 0 var(--space-l); }
 .case-entry + .case-entry { border-top: 1px solid var(--color-rule); }
 .case-head { display: flex; align-items: flex-start; gap: var(--space-m); }
@@ -51,4 +51,3 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink); -webk
 .case-num { flex: none; font-family: var(--type-figure-medium-family); font-size: var(--type-figure-medium-size); font-weight: var(--type-figure-medium-weight); line-height: var(--type-figure-medium-line); letter-spacing: var(--type-figure-medium-tracking); }
 .case-entry > .case-shot, .case-entry > .ds-tabs { margin-top: var(--space-m); }
 .case-entry .t-body { margin-top: var(--space-m); max-width: var(--size-measure); }
-.ds-menu[open] + .site-role { margin-top: var(--space-s); }
