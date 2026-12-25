@@ -22,3 +22,40 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink); -webk
 .site-figure figcaption { margin-top: var(--space-s); }
 .site-list { margin: var(--space-s) 0 0; padding: 0; list-style: none; }
 .site-list li { padding: var(--space-xs) 0; }
+
+/* The case page. A picture of a phone screen stays near phone size; marks on it are placed in percentages. */
+.case-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-m); align-items: start; max-width: calc(var(--size-measure) * 0.625); margin-top: var(--space-m); }
+.case-pair figure { margin: 0; }
+.case-pair .ds-section-label { margin-top: var(--space-s); }
+.case-lead { margin-top: var(--space-l) !important; }
+.case-shot { position: relative; max-width: calc(var(--size-measure) * 0.625); border: 1px solid var(--color-rule); }
+.case-shot img { display: block; width: 100%; height: auto; }
+.case-box { position: absolute; box-sizing: border-box; border: 2px solid var(--color-ink); }
+.case-line { position: absolute; left: 0; width: 100%; border-top: 2px solid var(--color-ink); }
+.case-bracket { position: absolute; border-left: 2px solid var(--color-ink); }
+.case-tag { position: absolute; font-family: var(--type-label-family); font-size: var(--type-label-size); font-weight: var(--type-label-weight); line-height: var(--type-meta-line); white-space: nowrap; }
+.case-tag--up { transform: translateY(-100%); }
+/* The switch: two radio buttons, hidden but still reachable by keyboard, and their labels as text links. */
+.case-radio { position: absolute; opacity: 0; pointer-events: none; }
+.case-switch { position: sticky; top: 0; z-index: 1; display: flex; gap: var(--space-l); margin-top: var(--space-m); border-top: 2px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); background: var(--color-paper); }
+.case label.ds-text-link { cursor: pointer; }
+#view-before:checked ~ .case-switch label[for="view-before"],
+#view-after:checked ~ .case-switch label[for="view-after"] { font-weight: var(--type-name-weight); text-decoration: none; }
+#view-before:focus-visible ~ .case-switch label[for="view-before"],
+#view-after:focus-visible ~ .case-switch label[for="view-after"] { outline: 2px solid var(--color-ink); outline-offset: var(--space-xs); }
+/* Both views of a problem sit in the same place, so the page does not jump when the view changes. */
+.case-flip { display: grid; }
+.case-flip > * { grid-area: 1 / 1; min-width: 0; justify-self: start; }
+.case-flip > div { justify-self: stretch; }
+#view-before:checked ~ .case-body .is-after,
+#view-after:checked ~ .case-body .is-before { visibility: hidden; }
+.case-beat { margin-top: var(--space-l); }
+.case-entry { padding: var(--space-m) 0 var(--space-xs); }
+.case-entry + .case-entry { border-top: 1px solid var(--color-rule); }
+.case-head { display: flex; align-items: flex-start; gap: var(--space-m); }
+.case-head > div { padding-top: var(--space-xs); }
+.case-head h3 { margin: 0; }
+.case-head .ds-section-label { margin-bottom: var(--space-xs); }
+.case-num { flex: none; font-family: var(--type-figure-medium-family); font-size: var(--type-figure-medium-size); font-weight: var(--type-figure-medium-weight); line-height: var(--type-figure-medium-line); letter-spacing: var(--type-figure-medium-tracking); }
+.case-entry .case-shot { margin-top: var(--space-m); }
+.case-entry .t-body { margin-top: var(--space-m); max-width: var(--size-measure); }

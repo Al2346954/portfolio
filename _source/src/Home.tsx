@@ -1,5 +1,6 @@
 // The portfolio home page: a plain list to browse. Built only from the design system and Albert's own words.
 import { ProjectEntry, SectionLabel, TextLink } from "@ds";
+import { decidimCase } from "./CasePage";
 import { withMarks } from "./marks";
 import { studies } from "./studies";
 
@@ -20,6 +21,11 @@ export function Home() {
           I start from evidence, prototype early at the fidelity each question needs, and let teams experience an idea
           before investing in it.
         </p>
+
+        <section id="work" className="site-section">
+          <SectionLabel count={1}>Work</SectionLabel>
+          <ProjectEntry title={decidimCase.title} story={decidimCase.gist} href={`${decidimCase.slug}/`} linkLabel="Read the case" />
+        </section>
 
         <section id="problems" className="site-section">
           <SectionLabel count={studies.length}>Problems</SectionLabel>
