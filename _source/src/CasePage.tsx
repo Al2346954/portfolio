@@ -1,16 +1,15 @@
-// A case on its own page: the finished design beside today's, then each problem shown on the real screen,
-// with a switch between Before and After. The switch is two radio buttons and CSS, so the site stays free of scripts.
-// The design system has no picture or switch component yet, so both are plain site markup (see site.css).
+// A case on its own page, told in order with the design system's Steps: what was asked, what a person meets,
+// whose problem each thing is, what changes (Tabs compare before and after), and where it stands.
+// The design system has no picture component yet, so pictures and the marks on them are plain site markup (see site.css).
 import type { ReactNode } from "react";
-import { Mark, Row, SectionLabel, TextLink } from "@ds";
+import { Mark, Row, SectionLabel, Steps, Tabs, TextLink } from "@ds";
 import { SiteMenu } from "./SiteMenu";
 
 export const decidimCase = {
   slug: "decidim-surveys",
   title: "Can people finish a city survey on a phone?",
   gist: "Decidim is open-source software that cities use to consult residents. On a phone its survey hides how long it is, packs the answers tight and puts Submit over the next question.",
-  intro:
-    "Decidim is open-source software that cities use to consult residents. This is a proposal for how its surveys could work on a phone. The before is Decidim's public demo site on 25 December 2026.",
+  intro: "Decidim is open-source software that cities use to consult residents. This is a proposal for how its surveys could work on a phone.",
 };
 
 type Shot = { src: string; width: number; height: number; alt: string; marks?: ReactNode };
@@ -228,30 +227,131 @@ function Picture({ shot }: { shot: Shot }) {
   );
 }
 
-function SideView({ n, side, when }: { n: number; side: Side; when: "before" | "after" }) {
+function Head({ n, title, status }: { n: number; title: string; status?: Side["status"] }) {
   return (
-    <div className={when === "before" ? "is-before" : "is-after"}>
-      <div className="case-head">
-        <b className="case-num" aria-hidden="true">
-          {n}
-        </b>
-        <div>
-          {side.status ? (
-            <SectionLabel as="p" rule={false}>
-              {side.status === "Fixed" ? <Mark tone="result">Fixed</Mark> : side.status}
-            </SectionLabel>
-          ) : null}
-          <h3 className="t-heading">{side.title}</h3>
-        </div>
+    <div className="case-head">
+      <b className="case-num" aria-hidden="true">
+        {n}
+      </b>
+      <div>
+        {status ? (
+          <SectionLabel as="p" rule={false}>
+            {status === "Fixed" ? <Mark tone="result">Fixed</Mark> : status}
+          </SectionLabel>
+        ) : null}
+        <h3 className="t-heading">{title}</h3>
       </div>
-      <Picture shot={side.shot} />
-      <p className="t-body">{side.text}</p>
     </div>
   );
 }
 
+const numbered = beats.flatMap((beat) => beat.entries).map((entry, i) => ({ n: i + 1, ...entry }));
+const numberOf = (entry: Entry) => numbered.find((e) => e.before === entry.before)!.n;
+const report = sources[2];
+
 export function CasePage() {
-  let n = 0;
+  const asked = (
+    <>
+      <p className="t-body">
+        Decidim's design group lists <Mark>surveys</Mark> as a priority to improve. Its{" "}
+        <TextLink href={report.href} inline>
+          report for 2023 to 2025
+        </TextLink>{" "}
+        also says designers are mostly missing from its community.
+      </p>
+      <figure className="case-figure">
+        <div className="case-shot">
+          <img
+            src="../assets/decidim-today.jpg"
+            width={486}
+            height={824}
+            alt="The survey today: two bars, a title, a long gap, small tick boxes and a Submit button over the next question."
+          />
+        </div>
+        <figcaption className="t-small">A survey on Decidim's demo site, 25 December 2026.</figcaption>
+      </figure>
+    </>
+  );
+
+  const meets = beats.map((beat) => (
+    <section key={beat.name} className="case-beat">
+      <SectionLabel as="h3">{beat.name}</SectionLabel>
+      {beat.entries.map((entry) => (
+        <article key={numberOf(entry)} className="case-entry">
+          <Head n={numberOf(entry)} title={entry.before.title} />
+          <Picture shot={entry.before.shot} />
+          <p className="t-body">{entry.before.text}</p>
+        </article>
+      ))}
+    </section>
+  ));
+
+  const whose = (
+    <>
+      <p className="t-body">Not all seven are for this screen to fix.</p>
+      <div className="t-small case-rows">
+        <Row name="This screen">No sign of length (1), the empty band (2), the star (3), the tight answers (4), Submit over the next question (6).</Row>
+        <Row name="The whole site">The two bars above every page (2).</Row>
+        <Row name="The survey builder">A pick-one question set up to take several answers (5).</Row>
+        <Row name="Decidim's call">Where the terms box goes (7).</Row>
+      </div>
+    </>
+  );
+
+  const changes = numbered
+    .filter((entry) => entry.after.status !== "Open")
+    .map((entry) => (
+      <article key={entry.n} className="case-entry">
+        <Head n={entry.n} title={entry.after.title} status={entry.after.status} />
+        <Tabs
+          name={`problem-${entry.n}`}
+          selected={1}
+          keepHeight
+          label="Before or after"
+          tabs={[
+            {
+              label: "Before",
+              content: (
+                <>
+                  <Picture shot={entry.before.shot} />
+                  <p className="t-body">{entry.before.text}</p>
+                </>
+              ),
+            },
+            {
+              label: "After",
+              content: (
+                <>
+                  <Picture shot={entry.after.shot} />
+                  <p className="t-body">{entry.after.text}</p>
+                </>
+              ),
+            },
+          ]}
+        />
+      </article>
+    ));
+
+  const stands = (
+    <>
+      <figure className="case-figure case-figure--first">
+        <div className="case-shot">
+          <img
+            src="../assets/decidim-proposed.png"
+            width={780}
+            height={1688}
+            alt="The proposed screen: the count of questions, one question, four wide answer rows and a Next question button."
+          />
+        </div>
+        <figcaption className="t-small">The proposed screen.</figcaption>
+      </figure>
+      <div className="t-small case-rows">
+        <Row name="Tested with people">Not yet.</Row>
+        <Row name="Shared with Decidim">Not yet.</Row>
+      </div>
+    </>
+  );
+
   return (
     <div className="site case">
       <header className="site-header">
@@ -262,74 +362,22 @@ export function CasePage() {
         </p>
         <SiteMenu home="../" />
       </header>
-      <h1 className="t-display">{decidimCase.title}</h1>
-      <p className="t-body">{decidimCase.intro}</p>
+      <main>
+        <h1 className="t-display">{decidimCase.title}</h1>
+        <p className="t-body">{decidimCase.intro}</p>
 
-      <div className="case-pair">
-        <figure>
-          <div className="case-shot">
-            <img
-              src="../assets/decidim-today.jpg"
-              width={486}
-              height={824}
-              alt="The survey today: two bars, a title, a long gap, small tick boxes and a Submit button over the next question."
-            />
-          </div>
-          <SectionLabel as="figcaption" rule={false}>
-            Today
-          </SectionLabel>
-        </figure>
-        <figure>
-          <div className="case-shot">
-            <img
-              src="../assets/decidim-proposed.png"
-              width={780}
-              height={1688}
-              alt="The proposed screen: the count of questions, one question, four wide answer rows and a Next question button."
-            />
-          </div>
-          <SectionLabel as="figcaption" rule={false}>
-            Proposed
-          </SectionLabel>
-        </figure>
-      </div>
-
-      <input className="case-radio" type="radio" name="view" id="view-before" defaultChecked />
-      <input className="case-radio" type="radio" name="view" id="view-after" />
-      <div className="case-switch">
-        <label className="ds-text-link" htmlFor="view-before">
-          Before
-        </label>
-        <label className="ds-text-link" htmlFor="view-after">
-          After
-        </label>
-      </div>
-
-      <main className="case-body">
-        {beats.map((beat) => (
-          <section key={beat.name} className="case-beat">
-            <SectionLabel>{beat.name}</SectionLabel>
-            {beat.entries.map((entry) => {
-              n += 1;
-              return (
-                <article key={n} className="case-entry">
-                  <div className="case-flip">
-                    <SideView n={n} side={entry.before} when="before" />
-                    <SideView n={n} side={entry.after} when="after" />
-                  </div>
-                </article>
-              );
-            })}
-          </section>
-        ))}
-
-        <section id="where-this-stands" className="site-section">
-          <SectionLabel>Where this stands</SectionLabel>
-          <div className="t-small">
-            <Row name="Tested with people">Not yet.</Row>
-            <Row name="Shared with Decidim">Not yet.</Row>
-          </div>
-        </section>
+        <div className="case-steps">
+          <Steps
+            label="The case, step by step"
+            steps={[
+              { id: "asked", label: "What Decidim asked for", content: asked },
+              { id: "meets", label: "What a person meets today", content: meets },
+              { id: "whose", label: "Whose problem each one is", content: whose },
+              { id: "changes", label: "What changes on the screen", content: changes },
+              { id: "stands", label: "Where it stands", content: stands },
+            ]}
+          />
+        </div>
 
         <section id="sources" className="site-section">
           <SectionLabel>Sources</SectionLabel>

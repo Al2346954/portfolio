@@ -12,3 +12,7 @@ Problems are hidden unless their entry has `shown: true`. The site shows cases (
 To add a problem: add an entry at the end of the list in `src/studies.ts`, put its picture (if any) in `assets/`, then run `npm install` once and `npm run deploy`, and commit.
 
 Nothing from Albert's employer goes in this repo.
+
+## Open
+
+- Decidim surveys case: no user test yet, so the page has no result. Raise this whenever the portfolio is reviewed.
