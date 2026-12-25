@@ -114,6 +114,8 @@
   --steps-bar: var(--color-ink);
   --steps-rule: var(--color-rule);
   --steps-title: var(--color-ink);
+  --menu-text: var(--color-ink);
+  --menu-rule: var(--color-rule);
 }
 
 /* Component styles. Every value comes from tokens/tokens.css. */
@@ -447,6 +449,46 @@
   border-top: 1px solid var(--steps-rule);
 }
 
+/* Menu: the browser's own open-and-close element. The button sits at the right; the open list pushes the page down. */
+.ds-menu__button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-s);
+  min-height: var(--size-tap);
+  list-style: none;
+  font-family: var(--type-link-family);
+  font-size: var(--type-link-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-link-line);
+  color: var(--menu-text);
+  cursor: pointer;
+}
+.ds-menu__button::-webkit-details-marker {
+  display: none;
+}
+.ds-menu__button:focus-visible {
+  outline: 2px solid var(--menu-text);
+  outline-offset: var(--space-xs);
+}
+.ds-menu__icon {
+  flex: none;
+}
+.ds-menu__when-open,
+.ds-menu[open] .ds-menu__when-closed {
+  display: none;
+}
+.ds-menu[open] .ds-menu__when-open {
+  display: inline;
+}
+.ds-menu__list {
+  margin: 0;
+  padding: var(--space-s) 0;
+  list-style: none;
+  border-top: 1px solid var(--menu-rule);
+  border-bottom: 1px solid var(--menu-rule);
+}
+
 /* Page layout for the site. Every value is a token; components bring their own styles. */
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
 .site { box-sizing: border-box; max-width: calc(var(--size-measure) + 2 * var(--space-l)); margin: 0 auto; padding: var(--space-l) var(--space-l) var(--space-2xl); }
@@ -488,7 +530,9 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink); -webk
 .site .ds-steps__title { margin-top: var(--space-m); }
 .site .ds-steps__foot { margin-top: var(--space-l); }
 .case-rows { margin-top: var(--space-m); }
-.site-menu { display: flex; flex-wrap: wrap; column-gap: var(--space-m); }
+/* The top bar: the name at the left, the Menu button at the right. The open menu and everything after it start below both. */
+.site-header > .t-name { float: left; display: flex; align-items: center; min-height: var(--size-tap); margin-right: var(--space-m); }
+.site-header .ds-menu__list, .site-role { clear: both; }
 .case-entry { padding: var(--space-m) 0 var(--space-l); }
 .case-entry + .case-entry { border-top: 1px solid var(--color-rule); }
 .case-head { display: flex; align-items: flex-start; gap: var(--space-m); }
@@ -498,3 +542,4 @@ body { margin: 0; background: var(--color-paper); color: var(--color-ink); -webk
 .case-num { flex: none; font-family: var(--type-figure-medium-family); font-size: var(--type-figure-medium-size); font-weight: var(--type-figure-medium-weight); line-height: var(--type-figure-medium-line); letter-spacing: var(--type-figure-medium-tracking); }
 .case-entry > .case-shot, .case-entry > .ds-tabs { margin-top: var(--space-m); }
 .case-entry .t-body { margin-top: var(--space-m); max-width: var(--size-measure); }
+.ds-menu[open] + .site-role { margin-top: var(--space-s); }

@@ -10,12 +10,12 @@ export function Home() {
     <div className="site">
       <header className="site-header">
         <h1 className="t-name">Albert Nambiaparambil Grashious</h1>
-        <p className="t-small site-muted">
+        <SiteMenu home="" />
+        <p className="t-small site-muted site-role">
           Product designer · Discovery and prototyping
           <br />
           Madrid, Spain
         </p>
-        <SiteMenu home="" />
       </header>
 
       <main>
