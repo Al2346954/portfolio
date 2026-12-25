@@ -23,7 +23,7 @@ export function Home() {
         </p>
 
         <section id="work" className="site-section">
-          <SectionLabel count={1}>Work</SectionLabel>
+          <SectionLabel>Work</SectionLabel>
           <ProjectEntry title={decidimCase.title} story={decidimCase.gist} href={`${decidimCase.slug}/`} linkLabel="Read the case" />
         </section>
 

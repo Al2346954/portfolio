@@ -257,7 +257,6 @@ export function CasePage() {
         <TextLink href="../" back>
           All work
         </TextLink>
-        <span className="t-meta site-muted">Decidim · open source</span>
       </div>
       <h1 className="t-display">{decidimCase.title}</h1>
       <p className="t-body">{decidimCase.intro}</p>
@@ -291,16 +290,14 @@ export function CasePage() {
         </figure>
       </div>
 
-      <p className="t-body case-lead">Follow one person through the survey. Switch between what they meet today and what changes.</p>
-
       <input className="case-radio" type="radio" name="view" id="view-before" defaultChecked />
       <input className="case-radio" type="radio" name="view" id="view-after" />
       <div className="case-switch">
         <label className="ds-text-link" htmlFor="view-before">
-          Before · 7 problems
+          Before
         </label>
         <label className="ds-text-link" htmlFor="view-after">
-          After · 4 fixed
+          After
         </label>
       </div>
 
@@ -316,14 +313,6 @@ export function CasePage() {
                     <SideView n={n} side={entry.before} when="before" />
                     <SideView n={n} side={entry.after} when="after" />
                   </div>
-                  <div className="case-flip">
-                    <label className="ds-text-link is-before" htmlFor="view-after">
-                      See after
-                    </label>
-                    <label className="ds-text-link is-after" htmlFor="view-before">
-                      See before
-                    </label>
-                  </div>
                 </article>
               );
             })}
@@ -333,9 +322,8 @@ export function CasePage() {
         <section id="where-this-stands" className="site-section">
           <SectionLabel>Where this stands</SectionLabel>
           <div className="t-small">
-            <Row name="Tested with people">Not yet. Five people on their own phones is the next step.</Row>
+            <Row name="Tested with people">Not yet.</Row>
             <Row name="Shared with Decidim">Not yet.</Row>
-            <Row name="Screen reader">Not checked yet.</Row>
           </div>
         </section>
 
