@@ -2,7 +2,8 @@
 import { ProjectEntry, SectionLabel, TextLink } from "@ds";
 import { decidimCase } from "./CasePage";
 import { withMarks } from "./marks";
-import { studies } from "./studies";
+import { SiteMenu } from "./SiteMenu";
+import { shownStudies as studies } from "./studies";
 
 export function Home() {
   return (
@@ -14,6 +15,7 @@ export function Home() {
           <br />
           Madrid, Spain
         </p>
+        <SiteMenu home="" />
       </header>
 
       <main>
@@ -27,18 +29,20 @@ export function Home() {
           <ProjectEntry title={decidimCase.title} story={decidimCase.gist} href={`${decidimCase.slug}/`} linkLabel="Read the case" />
         </section>
 
-        <section id="problems" className="site-section">
-          <SectionLabel count={studies.length}>Problems</SectionLabel>
-          {studies.map((study) => (
-            <ProjectEntry
-              key={study.slug}
-              title={study.title}
-              story={withMarks(study.gist, study.gistMarks)}
-              href={`${study.slug}/`}
-              linkLabel="Read the problem"
-            />
-          ))}
-        </section>
+        {studies.length ? (
+          <section id="problems" className="site-section">
+            <SectionLabel count={studies.length}>Problems</SectionLabel>
+            {studies.map((study) => (
+              <ProjectEntry
+                key={study.slug}
+                title={study.title}
+                story={withMarks(study.gist, study.gistMarks)}
+                href={`${study.slug}/`}
+                linkLabel="Read the problem"
+              />
+            ))}
+          </section>
+        ) : null}
 
         <section id="speaking" className="site-section">
           <SectionLabel>Speaking</SectionLabel>

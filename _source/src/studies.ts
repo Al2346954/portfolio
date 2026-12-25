@@ -1,6 +1,8 @@
 // The studies shown on the site. Each one gets a line on the home page and a page of its own.
 // Wording is a draft for Albert to rewrite. Every fact has its source in `sources`.
 export type Study = {
+  /** Only problems with shown: true get a page and a line on the home page. The rest stay in this file, hidden. */
+  shown?: boolean;
   slug: string;
   title: string;
   /** Two sentences for the home page list. */
@@ -144,3 +146,6 @@ export const studies: Study[] = [
     ],
   },
 ];
+
+/** The problems shown on the site. */
+export const shownStudies = studies.filter((study) => study.shown);

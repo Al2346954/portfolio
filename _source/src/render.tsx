@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { CasePage, decidimCase } from "./CasePage";
 import { Home } from "./Home";
 import { StudyPage } from "./StudyPage";
-import { studies } from "./studies";
+import { shownStudies as studies } from "./studies";
 
 // Prints every page as JSON: where it goes, its title and description, and its HTML.
 const pages = [

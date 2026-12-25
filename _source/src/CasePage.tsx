@@ -3,6 +3,7 @@
 // The design system has no picture or switch component yet, so both are plain site markup (see site.css).
 import type { ReactNode } from "react";
 import { Mark, Row, SectionLabel, TextLink } from "@ds";
+import { SiteMenu } from "./SiteMenu";
 
 export const decidimCase = {
   slug: "decidim-surveys",
@@ -253,11 +254,14 @@ export function CasePage() {
   let n = 0;
   return (
     <div className="site case">
-      <div className="site-top">
-        <TextLink href="../" back>
-          All work
-        </TextLink>
-      </div>
+      <header className="site-header">
+        <p className="t-name">
+          <TextLink href="../" inline>
+            Albert Nambiaparambil Grashious
+          </TextLink>
+        </p>
+        <SiteMenu home="../" />
+      </header>
       <h1 className="t-display">{decidimCase.title}</h1>
       <p className="t-body">{decidimCase.intro}</p>
 
